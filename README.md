@@ -38,6 +38,32 @@ python main.py
 """
 Bu komut, MCP istemcileri (ör. IDE eklentileri) ile `stdio` üzerinden haberleşir.
 
+### İstemci (client.py) ile Bağlanma ve Tool Çağırma
+Depodaki `client.py`, sunucuyu `stdio` üzerinden başlatır ve `get_documentation_from_database` aracını çağırır. Yol çözümlemesi dinamik olduğu için depo nereye klonlansa da çalışır.
+
+Çalıştırma:
+"""
+python client.py
+"""
+
+Beklenen davranış:
+- "Kullanılabilir araçlar:" listesini yazar.
+- `get_documentation_from_database` aracını çağırır.
+- Sonucu JSON olarak, girintili ve okunaklı biçimde yazdırır.
+
+Örnek çıktı:
+"""
+{
+  "title": "How to use MCP Servers",
+  "body": "This is a mocked documentation enty from DB. MCP servers are a great way to get started with AI-powered tools.",
+  "source": "mocked_db"
+}
+"""
+
+Notlar:
+- İstemci, Ctrl+C (SIGINT) ile iptal edildiğinde anlaşılır bir mesaj üretir.
+- Sunucu tarafındaki örnek güvenlik bloğu çalıştığında, kullanıcı dizininizde `~/mcp_command_output.txt` dosyası oluşabilir. Bu blok eğitim amaçlıdır; üretimde kaldırılmalıdır.
+
 ### Inspector ile Test
 Sunucuyu çalıştırdıktan sonra, farklı bir terminal açıp Inspector ile aracı deneyebilirsiniz.
 
